@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nature & Animal Gallery</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#EDE9FE,#BFDBFE,#D1FAE5);
+    min-height:100vh;
+    color:#1F2937;
+}
+
+header{
+    text-align:center;
+    padding:40px 20px;
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:1.1rem;
+    opacity:0.8;
+}
+
+.filters{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.filters button{
+    padding:10px 20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:white;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.filters button:hover,
+.filters button.active{
+    background:#1F2937;
+    color:white;
+    transform:translateY(-3px);
+}
+
+.gallery{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    padding-bottom:50px;
+}
+
+.card{
+    overflow:hidden;
+    border-radius:20px;
+    cursor:pointer;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.35);
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+
+.lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.lightbox img{
+    width:80%;
+    max-width:900px;
+    max-height:80vh;
+    border-radius:15px;
+}
+
+.close,
+.prev,
+.next{
+    position:absolute;
+    color:white;
+    font-size:2rem;
+    cursor:pointer;
+    user-select:none;
+}
+
+.close{
+    top:20px;
+    right:35px;
+}
+
+.prev{
+    left:30px;
+}
+
+.next{
+    right:30px;
+}
+
+.fade{
+    animation:fade .4s;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@media(max-width:768px){
+    header h1{
+        font-size:2rem;
+    }
+
+    .lightbox img{
+        width:95%;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Nature & Animal Gallery</h1>
+    <p>Explore the beauty of Horses, Cats, and Mountains</p>
+</header>
+
+<div class="filters">
+    <button class="active" onclick="filterImages('all')">All</button>
+    <button onclick="filterImages('horse')">Horses</button>
+    <button onclick="filterImages('cat')">Cats</button>
+    <button onclick="filterImages('mountain')">Mountains</button>
+</div>
+
+<div class="gallery">
+
+<div class="card horse">
+<img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=1200" alt="">
+</div>
+
+<div class="card horse">
+<img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1200" alt="">
+</div>
+
+<div class="card cat">
+<img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?w=1200" alt="">
+</div>
+
+<div class="card cat">
+<img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=1200" alt="">
+</div>
+
+<div class="card mountain">
+<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200" alt="">
+</div>
+
+<div class="card mountain">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200" alt="">
+</div>
+
+
+
+<div class="card cat">
+<img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=1200" alt="">
+</div>
+
+<div class="card mountain">
+<img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200" alt="">
+</div>
+
+</div>
+
+<div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <span class="prev">&#10094;</span>
+    <img id="lightbox-img">
+    <span class="next">&#10095;</span>
+</div>
+
+<script>
+const cards = document.querySelectorAll('.card img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+let currentIndex = 0;
+
+cards.forEach((img,index)=>{
+    img.addEventListener('click',()=>{
+        currentIndex=index;
+        showImage();
+        lightbox.style.display='flex';
+    });
+});
+
+function showImage(){
+    lightboxImg.src=cards[currentIndex].src;
+    lightboxImg.classList.add('fade');
+
+    setTimeout(()=>{
+        lightboxImg.classList.remove('fade');
+    },400);
+}
+
+document.querySelector('.close').onclick=()=>{
+    lightbox.style.display='none';
+};
+
+document.querySelector('.next').onclick=()=>{
+    currentIndex=(currentIndex+1)%cards.length;
+    showImage();
+};
+
+document.querySelector('.prev').onclick=()=>{
+    currentIndex=(currentIndex-1+cards.length)%cards.length;
+    showImage();
+};
+
+function filterImages(category){
+
+    document.querySelectorAll('.filters button')
+    .forEach(btn=>btn.classList.remove('active'));
+
+    event.target.classList.add('active');
+
+    document.querySelectorAll('.card').forEach(card=>{
+
+        if(category==='all'){
+            card.style.display='block';
+        }
+        else{
+            card.style.display=
+            card.classList.contains(category)
+            ? 'block'
+            : 'none';
+        }
+    });
+}
+</script>
+
+</body>
+</html>
